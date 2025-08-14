@@ -1,0 +1,115 @@
+{% extends 'base.html.twig' %}
+
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+{% block javascripts %}
+    {{ importmap() }}
+    <script type="module">
+        import 'modal-delete'
+        import 'filterAndPagination'
+    </script>
+{% endblock %}
+
+{% block body %}
+<div class="max-w-full px-2 sm:px-4 lg:px-6">
+
+    <div class="mt-6 mb-2">
+        <a href="{{ path('app.cleaning_rota.show') }}"
+           class="inline-flex items-center px-3 py-2 bg-gray-300 hover:bg-gray-300 text-gray-800 rounded-full shadow text-sm transition">
+            <img src="{{ asset('icons/back.png') }}" alt="Zurück" class="h-4 w-4 mr-2">{{'cleaningRota.back'|trans}}
+        </a>
+    </div>
+
+    <div class="flex justify-between items-center mb-6">
+        <div class="flex justify-center items-center">
+            <div>
+                <h1 class="text-2xl font-bold">{{ 'cleaningRota.details.header'|trans}} <span
+                            class="text-blue-500">{{ cleaningRotation.dateValidFrom|date('d.m.Y') }} bis {{ cleaningRotation.dateValidUntil|date('d.m.Y') }}</span>
+                </h1>
+                <p class="text-gray-500 text-sm mt-1">{{ 'cleaningRota.details.title'|trans }}</p>
+            </div>
+            <div class="flex items-center justify-center gap-2 ml-4">
+                {% if previousCleaningRota %}
+                    <a href="{{ path('app.cleaning_rota.details', {'id': previousCleaningRota.id }) }}"
+                       class="flex items-center bg-gray-300 rounded-full p-2 shadow text-gray-800 text-sm">
+                        <img src="{{ asset('icons/arrowleft.png') }}" alt="Zurück" class="w-4 h-4 mr-1">{{ 'cleaningRota.details.prevRota'|trans }}
+                    </a>
+                {% endif %}
+                {% if nextCleaningRota %}
+                    <a href="{{ path('app.cleaning_rota.details', {'id': nextCleaningRota.id }) }}"
+                       class="flex items-center bg-gray-300 rounded-full p-2 shadow text-gray-800 text-sm">
+                        {{ 'cleaningRota.details.nextRota'|trans}} <img src="{{ asset('icons/arrowright.png') }}" alt="Weiter" class="w-4 h-4 ml-1">
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        {% if is_granted('ROLE_ADMIN_FLATMATE') %}
+        <a href="{{ path('app.cleaning_rota.update', {'id': cleaningRotation.id}) }}"
+           class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 h-10 flex items-center">
+            {{'cleaningRota.edit'|trans}}
+        </a>
+        {% endif %}
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 ">
+        <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+            {% for data in flatMateTasks %}
+                <div class="bg-gray-100 rounded-lg shadow overflow-hidden flex flex-col">
+                    <div class="flex bg-gray-300 py-2 px-4 items-center justify-between">
+                        <div class="flex items-center ">
+                            {% if data.flatMate.image %}
+                                <img class="rounded-full w-8 h-8"
+                                     src="{{ asset('profilePictures/' ~ data.flatMate.image) }}" alt="Profilbild">
+                            {% else %}
+                                <img class="rounded-full w-8 h-8" src="{{ asset('profilePictures/placeholder.png') }}"
+                                     alt="Profilbild">
+                            {% endif %}
+                            <h3 class="ml-2">{{ data.flatMate.firstname }}</h3>
+                        </div>
+                        <div class="flex items-center">
+                            {% set total = data.tasks|length %}
+                            <p class="text-sm text-white bg-teal-400 rounded-full px-2 mr-2">{{ total }} {{ 'cleaningRota.tasks'|trans }}</p>
+                            <img src="{{ asset('icons/edit.png') }}" alt="Edit" class="h-4 w-4">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-2 p-2">
+                    {% for task in data.tasks %}
+                        <div class="bg-white rounded-md p-2  flex items-center justify-between">
+                            <label id="label-{{ task.id }}" for="task-{{ task.id }}" class="transition-colors duration-200">
+                                {{ task.description }}
+                            </label>
+                            <input
+                                    type="checkbox"
+                                    id="task-{{ task.id }}"
+                                    class="mr-2 task-checkbox"
+                                    data-label-id="label-{{ task.id }}"
+                            >
+                        </div>
+                    {% else %}
+                        <p class="italic text-sm text-gray-500 px-4 py-4">{{ 'cleaningRota.details.noTasksAssigned'|trans }}</p>
+                    {% endfor %}
+                    </div>
+
+
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="bg-red-100 rounded-lg shadow overflow-hidden flex flex-col h-full">
+            <h3 class="justify-center text-white flex bg-red-500 px-3 py-2 items-center">{{ 'cleaningRota.details.allTasksAssigned.title'|trans }}</h3>
+            <div class="flex flex-col space-y-2 p-2">
+            {% for generalTask in notAssignedGeneralTasks %}
+                <div class="bg-white rounded-md p-2">{{ generalTask.description }}</div>
+            {% else %}
+                <p class="italic text-sm text-gray-500 p-2">{{ 'cleaningRota.details.allTasksAssigned'|trans }}</p>
+            {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

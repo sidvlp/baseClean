@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block javascripts %}
+    {% block importmap %}
+        {{ importmap('multi-edit') }}
+    {% endblock %}
+{% endblock %}
+{% import _self as formMacros %}
+
+{% macro printGeneralTaskRow(generalTask) %}
+    <div class="p-4 border rounded relative space-y-4 generalTaskEntry">
+        <div>
+            {{ form_label(generalTask.name, null, { 'label_attr': { 'class': 'block font-bold mb-2' } }) }}
+            {{ form_widget(generalTask.name, { 'attr': { 'class': 'w-full p-2 border border-gray-300 rounded' } }) }}
+        </div>
+        <div>
+            {{ form_label(generalTask.description, null, { 'label_attr': { 'class': 'block font-bold mb-2' } }) }}
+            {{ form_widget(generalTask.description, { 'attr': { 'class': 'w-full p-2 border border-gray-300 rounded' } }) }}
+        </div>
+        <button type="button"
+                class="remove_task_btn absolute top-0 right-4 -translate-y-2 bg-red-500 hover:bg-red-600 p-2 rounded"
+                data-collection-holder-class="generalTaskContainer">
+            <img src="{{ asset('icons/trash-duotone.svg') }}" alt="Delete" class="w-4 h-4">
+        </button>
+    </div>
+{% endmacro %}
+
+
+
+{% block body %}
+    <div class="max-w-4xl mx-auto py-8 px-4">
+        <div class="flex justify-between items-center mb-6 mt-6">
+            <h1 class="text-2xl font-bold">{{ 'generalTasks.multi'|trans }}</h1>
+            <button type="button" id="add-task-btn"
+                    class="add_task_btn px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 h-10 flex items-center"
+                    data-collection-holder-class="generalTaskContainer">
+                {{ 'generalTasks.add'|trans }}
+            </button>
+        </div>
+
+        {{ form_start(form) }}
+
+        <div class="generalTaskContainer space-y-4"
+             data-index="{{ form.generalTasks|length > 0 ? form.generalTasks|last.vars.name + 1 : 0 }}"
+             data-prototype="{{ formMacros.printGeneralTaskRow(form.generalTasks.vars.prototype)|e('html_attr') }}">
+            {% for generalTask in form.generalTasks %}
+                {{ formMacros.printGeneralTaskRow(generalTask) }}
+            {% endfor %}
+        </div>
+
+        <div class="flex justify-end space-x-3 pt-4">
+            <a href="{{ path('app.general_task.show') }}"
+               class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                {{ 'button.cancel'|trans }}
+            </a>
+            <button type="submit"
+                    class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ">
+                {{ 'button.save'|trans }}
+            </button>
+        </div>
+        {{ form_end(form) }}
+
+    </div>
+
+
+{% endblock %}

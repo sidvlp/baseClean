@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+        {% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
+        {% endblock %}
+    </head>
+    <body>
+    {% set currentRoute = app.request.attributes.get('_route') %}
+
+    <div class="flex min-h-screen  ">
+        <aside id="default-sidebar"
+               class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0"
+               aria-label="Sidebar">
+            <div class="flex flex-col justify-between items-center h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
+                <div>
+                    <div class="flex items-center justify-center p-4">
+                        <img src="{{ asset('icons/logo-putzplan.svg') }}" alt="Logo"
+                             class="p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
+                    </div>
+
+
+                    <ul class="space-y-2 font-medium">
+                        <li>
+                            <a href="{{ path('app.cleaning_rota.show') }}"
+                               class="flex items-center p-2 rounded-lg group
+                                     {{ currentRoute starts with 'app.cleaning_rota' ? 'bg-blue-100 text-blue-900 dark:bg-gray-700 dark:text-white ' : 'text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700' }}">                                <img src="{{ asset('icons/square-list-duotone.svg') }}" alt="List"
+                                     class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400">
+                                <span class="ms-3">{{ 'navBar.cleaningRota'|trans }}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app.flatMates.show') }}"
+                               class="flex items-center p-2 rounded-lg group
+                                     {{ currentRoute starts with 'app.flatMates' ? 'bg-blue-100 text-blue-900 dark:bg-gray-700 dark:text-white ' : 'text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700' }}">                                <img src="{{ asset('icons/people-roof-duotone.svg') }}" alt="Roof"
+                                     class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400">
+                                <span class="ms-3">{{ 'navBar.flatMate'|trans }}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ path('app.general_task.show') }}"
+                               class="flex items-center p-2 rounded-lg group
+                                   {{ currentRoute starts with 'app.general_task' ? 'bg-blue-100 text-blue-900 dark:bg-gray-700 dark:text-white' : 'text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700' }}">                                <img src="{{ asset('icons/square-pen-duotone.svg') }}" alt="Pen"
+                                     class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400">
+                                <span class="ms-3">{{ 'navBar.tasks'|trans }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <form action="{{ path('_logout_main') }}" method="post" class="mt-6">
+                    <button type="submit"
+                       class="flex items-center p-2 rounded-md transition bg-red-200 hover:bg-red-300 group">
+                        <img src="{{ asset('icons/right-from-bracket-duotone.svg') }}" alt="Logout"
+                             class="shrink-0 w-5 h-5 text-red-600 transition duration-150 group-hover:text-red-800">
+                        <span class="ms-3 text-red-700 group-hover:text-red-800 font-medium">{{ 'navBar.logout'|trans }}</span>
+                    </button>
+                </form>
+
+            </div>
+        </aside>
+
+        <div class="hidden border-green-500 border-yellow-500 border-gray-300"></div>
+
+        <main class="flex-1 p-6 sm:ml-64">
+        {% block body %}
+        {% endblock %}
+        </main>
+    </div>
+    </body>
+</html>

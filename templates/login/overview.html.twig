@@ -1,0 +1,54 @@
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+
+{% block body %}
+    <section class="bg-gray-50 min-h-screen overflow-hidden">
+        <div class="flex items-center justify-center min-h-screen relative">
+
+            <form action="{{ path('app_login') }}" method="post" class="w-1/2 flex items-center justify-end relative z-10">
+                <div class="flex flex-col items-center justify-center px-6 py-8 w-full max-w-md translate-x-10">
+                    <div class="flex justify-center">
+                        <img class="w-16 h-16 mb-6" src="{{ asset('icons/logo-putzplan.svg') }}" alt="logo">
+                    </div>
+                    <div class="w-full bg-white rounded-lg shadow-xl xl:p-0">
+                        <div class="p-6 space-y-6">
+                            <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
+                               {{ 'login.firstTitle'|trans}} <span class="text-blue-500">{{ 'login.secondTitle'|trans }}</span>
+                            </h1>
+
+                            {% if error %}
+                                <div class="text-red-500 text-sm">
+                                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                                </div>
+                            {% endif %}
+
+                            <div class="space-y-4">
+                                <div>
+                                    <input type="text" name="_username" id="username" class="bg-gray-50 border border-gray-300 text-gray-900 rounded block w-full p-2.5" placeholder="{{ 'login.username'|trans }}" value="{{ last_username }}" required>
+                                </div>
+                                <div>
+                                    <input type="password" name="_password" id="password" placeholder="{{ 'login.password'|trans }}" class="bg-gray-50 border border-gray-300 text-gray-900 rounded block w-full p-2.5" required>
+                                </div>
+                                <button type="submit" class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded text-sm px-5 py-2.5 text-center">
+                                    {{ 'login.login'|trans }}
+                                </button>
+                                <a href="#" class="text-sm font-medium text-primary-600 hover:underline">
+                                    {{ 'login.forgot'|trans }}
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="w-1/2 flex items-center justify-center relative">
+                <img src="{{ asset('pictures/cleaning-woman.jpg') }}" alt="Woman"
+                     class="absolute left-10 h-[500px] w-auto max-w-none rounded-lg translate-x-[-60px]">
+            </div>
+
+        </div>
+    </section>
+{% endblock %}

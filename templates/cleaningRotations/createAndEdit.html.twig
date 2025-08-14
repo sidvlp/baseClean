@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% import _self as formMacros %}
+
+{% macro printGeneralTaskRow(assignment) %}
+    <div class="p-4 border rounded relative space-y-4 generalTaskEntry">
+        <div class="mb-2 mt-4">
+            {{ form_label(assignment.generalTask, null, {'label_attr': {'class': 'block text-sm font-medium'}}) }}
+            {{ form_widget(assignment.generalTask, {'attr': {'class': 'w-full p-2 border border-gray-300 rounded'}}) }}
+        </div>
+        <div>
+            {{ form_label(assignment.flatMate, null, {'label_attr': {'class': 'block text-sm font-medium'}}) }}
+            {{ form_widget(assignment.flatMate, {'attr': {'class': 'w-full p-2 border border-gray-300 rounded'}}) }}
+        </div>
+    </div>
+{% endmacro %}
+
+
+
+{% block body %}
+    <div class="max-w-4xl mx-auto p-4">
+        <h1 class="text-2xl font-bold mb-4">
+            {{ isEdit ? 'cleaningRota.edit'|trans : 'cleaningRota.add|trans' }}
+        </h1>
+        <div class="bg-white p-6 rounded shadow">
+            {{ form_start(form) }}
+            {% if form.vars.errors|length > 0 %}
+                <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+                    {% for error in form.vars.errors %}
+                        <p>{{ error.message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="mb-4">
+                {{ form_label(form.dateValidFrom, null, {'label_attr': {'class': 'block font-bold mb-2'}}) }}
+                {{ form_widget(form.dateValidFrom, {'attr': {'id': 'dateValidFrom', 'class': 'w-full p-2 border border-gray-300 rounded'}}) }}
+                {% for error in form.dateValidFrom.vars.errors %}
+                    <div class="text-red-700">
+                        {{ error.message }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-4">
+                {{ form_label(form.dateValidUntil, null, {'label_attr': {'class': 'block font-bold mb-2'}}) }}
+                {{ form_widget(form.dateValidUntil, {'attr': {'id': 'dateValidUntil', 'class': 'w-full p-2 border border-gray-300 rounded'}}) }}
+                {% for error in form.dateValidUntil.vars.errors %}
+                <div class="text-red-700">
+                    {{ error.message }}
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold mb-2">{{ 'cleaningRota.tasks'|trans }}</h2>
+
+                <div class="generalTaskContainer space-y-4"
+                     data-index="{{ form.tasks|length > 0 ? form.tasks|last.vars.name + 1 : 0 }}"
+                     data-prototype="{{ formMacros.printGeneralTaskRow(form.tasks.vars.prototype)|e('html_attr') }}">
+
+                {% for assignment in form.tasks %}
+                    {{ formMacros.printGeneralTaskRow(assignment) }}
+                {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="flex justify-end space-x-3 pt-4">
+                <a href="{{ isEdit ? path('app.cleaning_rota.details', {'id': form.vars.value.cleaningRota.id }) : path('app.cleaning_rota.show') }}"
+                   class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    {{ isEdit ?  'button.back'|trans  : 'button.cancel'|trans }}
+                </a>
+
+                <button type="submit" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    {{ 'button.save'|trans }}
+                </button>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+
+
+{% endblock %}

@@ -1,0 +1,87 @@
+login:
+  firstTitle: "NO MORE ARGUMENTS ABOUT WHO HAS TO"
+  secondTitle: "CLEAN THE HOUSE."
+  username: "Username"
+  password: "Password"
+  login: "Log in now"
+  forgot: "Forgot Password?"
+
+cleaningRota:
+  title: "Here you can view your flat's cleaning plans and instantly see who is responsible for which task."
+  show: "View details"
+  startDate: "Start date"
+  endDate: "End date"
+  add: "Add cleaning plan"
+  addTitle: "Add a new cleaning plan"
+  filter: "Show only active cleaning plans"
+  edit: "Edit cleaning plan"
+  back: "Back to overview"
+  flatMate: "Flatmate"
+  task: "Task"
+  notAssigned: "Not assigned"
+  tasks: "Assigned Task/s"
+  details:
+    title: "See who is responsible for which task in this plan."
+    noTasksAssigned: "No task assigned"
+    allTasksAssigned: "All tasks assigned"
+    allTasksAssigned.title: "Unassigned tasks"
+    nextRota: "Next cleaning plan"
+    prevRota: "Previous cleaning plan"
+    tasks: "Task/s"
+    header: "Cleaning plan from "
+  delete:
+    title: "Delete cleaning plan?"
+    underTitle: "Do you really want to remove this cleaning plan?"
+
+flatMates:
+  title: "Flatmate overview"
+  underTitle: "Here you can see all your flatmates and manage their profiles."
+  firstName: "First name"
+  lastName: "Last name"
+  image: "Profile picture"
+  add: "Add flatmate"
+  addTitle: "Add a new flatmate"
+  edit: "Edit flatmate"
+  role: "Role"
+  flatMate: "Flatmate"
+  username: "Username"
+  delete:
+    title: "Delete flatmate?"
+    underTitle: "Do you really want to remove this flatmate?"
+  password:
+    hint: "Password (Leave blank to not change the password)"
+    optional: "Password (Optional)"
+    nec: "Password (Necessary)"
+
+generalTasks:
+  title: "Task overview"
+  underTitle: "Create tasks that need to be done in your flat."
+  add: "Add task"
+  edit: "Edit task"
+  multi: "Multi Edit"
+  addTitle: "Add a new task"
+  delete:
+    title: "Delete task?"
+    underTitle: "Do you really want to remove this task?"
+
+navBar:
+  cleaningRota: "Cleaning Plans"
+  flatMate: "Flatmates"
+  tasks: "Tasks"
+  logout: "Logout"
+
+button:
+  edit: "Edit"
+  save: "Save"
+  cancel: "Cancel"
+  delete: "Delete"
+  back: "Back"
+
+description: "Description"
+hello: "Hello"
+username: "Username"
+password: "Password"
+
+admin:
+  error:
+    message: "You cannot remove your admin rights because you are the only admin."

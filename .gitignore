@@ -1,0 +1,30 @@
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> friendsofphp/php-cs-fixer ###
+/.php-cs-fixer.php
+/.php-cs-fixer.cache
+###< friendsofphp/php-cs-fixer ###
+
+###> phpstan/phpstan ###
+phpstan.neon
+###< phpstan/phpstan ###
+/.idea
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+assets/profilePictures/*
+!assets/profilePictures/.gitkeep
+assets/generaltask_images/*
+!assets/generaltask_images/.gitkeep
+###< symfony/asset-mapper ###
+.idea/
+/node_modules/
+/public/build/

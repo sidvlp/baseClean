@@ -1,0 +1,87 @@
+login:
+  firstTitle: "NIE WIEDER EIN WG STREIT DARÜBER,"
+  secondTitle: "WER PUTZEN MUSS."
+  username: "Benutzername"
+  password: "Passwort"
+  login: "Jetzt Einloggen"
+  forgot: "Passwort vergessen?"
+
+cleaningRota:
+  title: "Hier kannst du die Putzpläne für deine WG einsehen und erkennst direkt, wer welche Aufgabe erledigen soll."
+  show: "Details ansehen"
+  startDate: "Startdatum"
+  endDate: "Enddatum"
+  add: "Putzplan hinzufügen"
+  addTitle: "Neuen Putzplan hinzufügen"
+  filter: "Nur aktive Putzpläne anzeigen"
+  edit: "Putzplan bearbeiten"
+  back: "Zurück zur Übersicht"
+  flatMate: "Mitbewohner"
+  task: "Aufgabe"
+  notAssigned: "Nicht zugewiesen"
+  tasks: "Aufgaben zuweisen"
+  details:
+    title: "Sieh dir an wer in diesem Plan welche Aufgabe erledigen soll."
+    noTasksAssigned: "Keine Aufgabe zugewiesen"
+    allTasksAssigned: "Alle Aufgaben sind zugewiesen"
+    allTasksAssigned.title: "Nicht zugewiesene Aufgaben"
+    nextRota: "Nächster Putzplan"
+    prevRota: "Vorheriger Putzplan"
+    tasks: "Aufgabe/n"
+    header: "Putzplan vom "
+  delete:
+    title: "Putzplan löschen?"
+    underTitle: "Möchtest du diesen Putzplan wirklich entfernen?"
+
+flatMates:
+  title: "Mitbewohnerübersicht"
+  underTitle: "Hier siehst du alle deine Mitbewohner kannst ihre Profile verwalten"
+  firstName: "Vorname"
+  lastName: "Nachname"
+  image: "Profilbild"
+  add: "Mitbewohner hinzufügen"
+  addTitle: "Neuen Mitbewohner hinzufügen"
+  edit: "Mitbewohner bearbeiten"
+  role: "Rolle"
+  flatMate: "Mitbewohner"
+  username: "Benutzername"
+  delete:
+    title: "Mitbewohner löschen?"
+    underTitle: "Möchtest du diesen Mitbewohner wirklich entfernen?"
+  password:
+    hint: "Passwort (leer lassen, um das Passwort nicht zu ändern"
+    optional: "Passwort (Optional)"
+    nec: "Passwort (erforderlich)"
+
+
+generalTasks:
+  title: "Aufgabenübersicht"
+  underTitle: "Erstelle Aufgaben die in deiner WG erledigt werden müssen."
+  add: "Aufgabe hinzufügen"
+  edit: "Aufgabe bearbeiten"
+  multi: "Mehrfachbearbeitung"
+  addTitle: "Neue Aufgabe hinzufügen"
+  delete:
+    title: "Aufgabe löschen?"
+    underTitle: "Möchtest du diese Aufgabe wirklich entfernen?"
+
+navBar:
+  cleaningRota: "Putzplan"
+  flatMate: "Mitbewohner"
+  tasks: "Aufgaben"
+  logout: "Abmelden"
+
+button:
+  edit: "Bearbeiten"
+  save: "Speichern"
+  cancel: "Abbrechen"
+  delete: "Löschen"
+  back: "Zurück"
+
+description: "Beschreibung"
+hello: "Hallo"
+
+admin:
+  error:
+    message: "Du kannst deine Admin-Rechte nicht entfernen, da du der einzige Admin bist."
+

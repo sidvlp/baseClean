@@ -1,0 +1,42 @@
+<svg id="Gruppe_6602" data-name="Gruppe 6602" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="40" height="40.014" viewBox="0 0 40 40.014">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rechteck_3033" data-name="Rechteck 3033" width="40" height="40.014" fill="none"/>
+    </clipPath>
+    <clipPath id="clip-path-2">
+      <rect id="Rechteck_3032" data-name="Rechteck 3032" width="40" height="40.015" fill="none"/>
+    </clipPath>
+    <clipPath id="clip-path-3">
+      <rect id="Rechteck_3029" data-name="Rechteck 3029" width="7.888" height="7.888" fill="#f8b961"/>
+    </clipPath>
+    <clipPath id="clip-path-4">
+      <rect id="Rechteck_3030" data-name="Rechteck 3030" width="4.681" height="4.681" fill="#f8b961"/>
+    </clipPath>
+    <clipPath id="clip-path-5">
+      <rect id="Rechteck_3031" data-name="Rechteck 3031" width="2.792" height="2.792" fill="#f8b961"/>
+    </clipPath>
+  </defs>
+  <g id="Gruppe_6601" data-name="Gruppe 6601" clip-path="url(#clip-path)">
+    <g id="Gruppe_6600" data-name="Gruppe 6600" transform="translate(0 0)">
+      <g id="Gruppe_6599" data-name="Gruppe 6599" clip-path="url(#clip-path-2)">
+        <path id="Pfad_17189" data-name="Pfad 17189" d="M41.573,0H19.426a5.536,5.536,0,0,0-5.535,5.535V21.473L33.6,1.761,45.348,13.5,25.636,33.217H41.573a5.535,5.535,0,0,0,5.535-5.535V5.535A5.536,5.536,0,0,0,41.573,0" transform="translate(-7.109 0)" fill="#5688e1"/>
+        <path id="Pfad_17190" data-name="Pfad 17190" d="M3.547,61.631q2.765-3.276,5.532-6.551a.389.389,0,0,1,.232-.127q.921-.1,1.846-.177a.357.357,0,0,1,.242.1c.745.735,1.483,1.477,2.223,2.217.293.293.579.6.886.874a1.5,1.5,0,0,0,1.979.037,12.725,12.725,0,0,0,.978-.97.4.4,0,0,0,.065-.325.2.2,0,0,1,.061-.225q.457-.45.908-.906c.2-.2.2-.352,0-.557L7.353,43.884c-.207-.207-.35-.207-.555,0-.308.306-.612.615-.923.917a.2.2,0,0,1-.167.049.341.341,0,0,0-.414.1c-.238.24-.478.478-.717.718a1.545,1.545,0,0,0,0,2.386Q6.038,49.515,7.5,50.98a.358.358,0,0,1,.107.241q-.073.915-.176,1.827a.446.446,0,0,1-.142.265Q4.03,56.072.765,58.821A1.992,1.992,0,0,0,0,60.4a2.471,2.471,0,0,0,0,.248,1.433,1.433,0,0,0,.048.244A1.909,1.909,0,0,0,1.53,62.334a1.932,1.932,0,0,0,2.017-.7" transform="translate(0 -22.378)" fill="#5688e1"/>
+        <g id="Gruppe_6591" data-name="Gruppe 6591" transform="translate(25.284 9.506)">
+          <g id="Gruppe_6590" data-name="Gruppe 6590" clip-path="url(#clip-path-3)">
+            <path id="Pfad_17191" data-name="Pfad 17191" d="M56.694,19.78l.472,2.405a.385.385,0,0,0,.187.26l2.125,1.221a.386.386,0,0,1-.118.713l-2.405.472a.386.386,0,0,0-.26.187l-1.221,2.125a.386.386,0,0,1-.713-.118l-.472-2.405a.386.386,0,0,0-.187-.26l-2.125-1.221a.386.386,0,0,1,.118-.713l2.405-.472a.385.385,0,0,0,.26-.187l1.221-2.125a.386.386,0,0,1,.713.118" transform="translate(-51.783 -19.469)" fill="#f8b961"/>
+          </g>
+        </g>
+        <g id="Gruppe_6594" data-name="Gruppe 6594" transform="translate(16.043 14.98)">
+          <g id="Gruppe_6593" data-name="Gruppe 6593" clip-path="url(#clip-path-4)">
+            <path id="Pfad_17192" data-name="Pfad 17192" d="M34.87,30.782,35.7,32a.232.232,0,0,0,.165.1l1.466.17a.232.232,0,0,1,.1.422l-1.219.832a.234.234,0,0,0-.1.165l-.17,1.466a.232.232,0,0,1-.422.1l-.832-1.218a.231.231,0,0,0-.165-.1l-1.466-.17a.232.232,0,0,1-.1-.422l1.219-.832a.234.234,0,0,0,.1-.165l.17-1.466a.232.232,0,0,1,.422-.1" transform="translate(-32.857 -30.68)" fill="#f8b961"/>
+          </g>
+        </g>
+        <g id="Gruppe_6597" data-name="Gruppe 6597" transform="translate(17.647 24.406)">
+          <g id="Gruppe_6596" data-name="Gruppe 6596" clip-path="url(#clip-path-5)">
+            <path id="Pfad_17193" data-name="Pfad 17193" d="M37.9,50.1l.152.856a.14.14,0,0,0,.064.094l.747.447a.137.137,0,0,1-.046.252l-.856.152a.137.137,0,0,0-.094.064l-.447.747a.137.137,0,0,1-.252-.046l-.152-.856a.137.137,0,0,0-.064-.094l-.747-.447a.137.137,0,0,1,.046-.252l.857-.152A.136.136,0,0,0,37.2,50.8l.447-.747a.137.137,0,0,1,.252.046" transform="translate(-36.142 -49.985)" fill="#f8b961"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+localized_routes:
+    resource: '../src/Controller/'
+    type: attribute
+    prefix: /{_locale}
+

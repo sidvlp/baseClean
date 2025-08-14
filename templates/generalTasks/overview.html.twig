@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+{% block javascripts %}
+    {% block importmap %}
+        {{ importmap( 'modal-delete') }}
+    {% endblock %}
+{% endblock %}
+
+{% block body %}
+
+<div id="delete-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full">
+        <h3 class="text-lg font-bold mb-4">{{'generalTasks.delete.title'|trans}}</h3>
+        <p class="mb-4">{{'generalTasks.delete.underTitle'|trans}}</p>
+        <div class="flex justify-end gap-2">
+            <button id="cancel-delete" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">{{ 'button.cancel'|trans }}</button>
+            <button id="confirm-delete" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">{{'button.delete'|trans}}</button>
+        </div>
+    </div>
+</div>
+<div class="max-w-full px-2 sm:px-4 lg:px-6">
+    <div class="flex justify-between items-center mb-6 mt-6">
+        <div>
+            <h1 class="text-2xl font-bold">{{ 'generalTasks.title'|trans}}</h1>
+            <p class="text-gray-500 text-sm mt-1">{{ 'generalTasks.underTitle'|trans }}</p>
+        </div>
+        {% if 'ROLE_ADMIN_FLATMATE' in app.user.roles %}
+        <div class="flex space-x-2">
+            <a href="{{ path('app.general_task.multi') }}"
+               class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 h-10 flex items-center">
+                Multi-Edit
+            </a>
+            <a href="{{ path('app.general_task.create') }}"
+               class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 h-10 flex items-center">
+                {{'generalTasks.add'|trans}}
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+
+
+    <div class="w-full">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+            {% for generalTask in generalTasks %}
+                <div class="bg-gray-100 p-4 rounded shadow">
+                    <div class="flex items-center justify-center">
+                        <p class="text-lg font-medium text-black mt-2">{{ generalTask.name }}</p>
+
+                    </div>
+
+                        {% if generalTask.image %}
+                    <div class="flex items-center justify-center">
+                    <img src="{{ asset('generaltask_images' ~ generalTask.image) }}" alt="Image" />
+                    </div>
+                        {% endif %}
+
+                    <div class="flex items-center justify-center">
+                        <p class="text-lg text-black mt-2">{{ generalTask.description}}</p>
+                    </div>
+                    <div class="flex gap-4 mt-4 h-10">
+                        <a href="{{ path('app.general_task.update', {'id': generalTask.id}) }}"
+                           class="flex items-center justify-center gap-1 bg-gray-700 text-white px-3 py-1.5 rounded text-sm hover:bg-gray-600 transition flex-1">
+                            <img src="{{ asset('icons/square-pen-duotone.svg') }}" alt="Edit" class="w-4 h-4">
+                            {{ 'button.edit'|trans }}
+                        </a>
+                        <form id="delete-form-{{ generalTask.id }}" action="{{ path('app.general_task.delete', {'id': generalTask.id}) }}" method="post">
+                            <input type="hidden" name="_method" value="DELETE">
+                            <button type="button" class="delete-btn flex bg-red-600 hover:bg-red-700 h-10 p-1.5 rounded flex-none w-10 items-center justify-center"
+                                    data-form-id="delete-form-{{ generalTask.id }}">
+                                <img src="{{ asset('icons/trash-duotone.svg') }}" alt="Trash" class="w-4 h-4">
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

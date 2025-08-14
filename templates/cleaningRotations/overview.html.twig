@@ -1,0 +1,110 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {% block importmap %}
+        {{ importmap(['cleaningRotaFilter', 'modal-delete']) }}
+    {% endblock %}
+{% endblock %}
+
+{% block body %}
+    <div id="delete-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full">
+            <h3 class="text-lg font-bold mb-4">{{ 'cleaningRota.delete.title'|trans }}</h3>
+            <p class="mb-4">{{ 'cleaningRota.delete.underTitle'|trans }}</p>
+            <div class="flex justify-end gap-2">
+                <button id="cancel-delete"
+                        class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">{{ 'button.cancel'|trans }}</button>
+                <button id="confirm-delete"
+                        class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">{{ 'button.save'|trans }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-full px-2 sm:px-4 lg:px-6">
+        <div class="flex justify-between items-center mb-6 mt-6">
+            <div>
+                <h1 class="text-2xl font-bold">{{ 'hello'|trans }} {{ app.user.firstName|capitalize }} {{ app.user.lastName|capitalize }}</h1>
+                <p class="text-gray-500 text-sm mt-1">{{ 'cleaningRota.title'|trans }}</p>
+            </div>
+            {% if 'ROLE_ADMIN_FLATMATE' in app.user.roles %}
+                <a href="{{ path('app.cleaning_rota.create') }}"
+                   class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 h-10 flex items-center">
+                    {{ 'cleaningRota.add'|trans }}        </a>
+            {% endif %}
+        </div>
+
+
+        <div class="w-full mt-10 ">
+            <label class="block mb-4">
+                <input type="checkbox" id="filter-active">
+                {{ 'cleaningRota.filter'|trans }}    </label>
+            <div id="rota-container"
+                 class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+                {% for cleaningRota in cleaningRotations %}
+                    <div class="rota-card bg-gray-100 rounded-lg shadow overflow-hidden flex flex-col h-full border-2 {{ cleaningRotaStatus(cleaningRota) }}"
+                         data-valid-until="{{ cleaningRota.dateValidUntil|date('Y-m-d') }}"
+                         data-index="{{ loop.index0 }}">
+                        <div class="bg-gray-300 px-4 py-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="text-center">
+                                    <p class="text-lg font-medium text-blue-500">{{ cleaningRota.dateValidFrom|date('d.m.Y') }}</p>
+                                </div>
+                                <div class="text-lg">–</div>
+                                <div class="text-center">
+                                    <p class="text-lg font-medium text-blue-500">{{ cleaningRota.dateValidUntil|date('d.m.Y') }}</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-sm text-gray-600">{{ 'cleaningRota.startDate'|trans }}</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-600">{{ 'cleaningRota.endDate'|trans }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 flex-grow flex flex-col justify-between">
+                            {% set taskCounts = flatMateTaskCounts[cleaningRota.id.toString()] %}
+                            <div class="space-y-2">
+                                {% for entry in taskCounts %}
+                                    <div class="flex justify-between items-center">
+                                        <p>{{ entry.flatMate.firstName }} {{ entry.flatMate.lastName }}</p>
+                                        <p class=" text-sm text-white bg-teal-400 rounded-full px-2 py-1">{{ entry.count }}
+                                            {{ 'cleaningRota.tasks'|trans }}</p>
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                            <div class="flex gap-4 mt-4 h-10">
+                                <a href="{{ path('app.cleaning_rota.details', {'id': cleaningRota.id}) }}"
+                                   class="flex items-center justify-center gap-1 bg-gray-700 text-white px-3 py-1.5 rounded text-sm hover:bg-gray-600 transition flex-1">
+                                    <img src="{{ asset('icons/square-pen-duotone.svg') }}" alt="Edit" class="w-4 h-4">
+                                     {{ 'cleaningRota.show'|trans }}
+                                </a>
+                                {% if is_granted('ROLE_ADMIN_FLATMATE') %}
+                                <form id="delete-form-{{ cleaningRota.id }}"
+                                      action="{{ path('app.cleaning_rota.delete', {'id': cleaningRota.id}) }}"
+                                      method="post">
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button type="button"
+                                            class="delete-btn flex bg-red-600 hover:bg-red-700 h-10 p-1.5 rounded flex-none w-10 items-center justify-center"
+                                            data-form-id="delete-form-{{ cleaningRota.id }}">
+                                        <img src="{{ asset('icons/trash-duotone.svg') }}" alt="Trash" class="w-4 h-4">
+                                    </button>
+                                </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </div>
+{% endblock %}
